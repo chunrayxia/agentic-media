@@ -1,51 +1,64 @@
-@prefix amo: <https://example.org/amo/> .
-@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
-@prefix prov: <http://www.w3.org/ns/prov#> .
-@prefix dct: <http://purl.org/dc/terms/> .
+@prefix amo: <https://example.org/amo/ontology#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
 
-amo: a owl:Ontology ; owl:versionInfo "0.1.0-demo" .
-amo:Concept a owl:Class ; owl:equivalentClass skos:Concept .
-amo:ThoughtAtom a owl:Class .
-amo:Claim a owl:Class .
-amo:Source a owl:Class .
-amo:Evidence a owl:Class .
-amo:MediaUnit a owl:Class .
-amo:RelationAssertion a owl:Class .
-amo:ClaimKind a owl:Class .
-amo:RelationKind a owl:Class .
-amo:Status a owl:Class .
-amo:centralClaim a owl:ObjectProperty .
-amo:concept a owl:ObjectProperty .
-amo:status a owl:ObjectProperty .
-amo:claimKind a owl:ObjectProperty .
-amo:supportedBy a owl:ObjectProperty .
-amo:challengedBy a owl:ObjectProperty .
-amo:subjectAtom a owl:ObjectProperty .
-amo:objectAtom a owl:ObjectProperty .
-amo:relationKind a owl:ObjectProperty .
-amo:usesAtom a owl:ObjectProperty .
-amo:revision a owl:DatatypeProperty .
-amo:claimText a owl:DatatypeProperty .
-amo:scopeNote a owl:DatatypeProperty .
-amo:locator a owl:DatatypeProperty .
-amo:rationale a owl:DatatypeProperty .
-amo:Empirical a amo:ClaimKind .
-amo:Interpretive a amo:ClaimKind .
-amo:Normative a amo:ClaimKind .
-amo:Hypothetical a amo:ClaimKind .
-amo:Experiential a amo:ClaimKind .
-amo:Analogical a amo:ClaimKind .
-amo:Definitional a amo:ClaimKind .
-amo:Supports a amo:RelationKind .
-amo:Challenges a amo:RelationKind .
-amo:Qualifies a amo:RelationKind .
-amo:Extends a amo:RelationKind .
-amo:DependsOn a amo:RelationKind .
-amo:Illustrates a amo:RelationKind .
-amo:AnalogousTo a amo:RelationKind .
-amo:Draft a amo:Status .
-amo:Reviewed a amo:Status .
-amo:Published a amo:Status .
-amo:Disputed a amo:Status .
-amo:Deprecated a amo:Status .
+<https://example.org/amo/ontology> a owl:Ontology ;
+  dcterms:title "Agentic Media Ontology v0.1"@en ;
+  owl:versionInfo "0.1.0" .
+
+amo:ThoughtAtom a owl:Class ; rdfs:label "思想命题原子"@zh ;
+  rdfs:comment "一个具有清楚边界、单一中心命题的可审核思想单元。"@zh .
+amo:Claim a owl:Class ; rdfs:label "可引用命题"@zh .
+amo:Evidence a owl:Class ; rdfs:label "证据或挑战性资料"@zh .
+amo:Source a owl:Class ; rdfs:label "来源记录"@zh .
+amo:RelationAssertion a owl:Class ; rdfs:label "可审查的命题间关系断言"@zh .
+amo:MediaUnit a owl:Class ; rdfs:label "故事或教学呈现单元"@zh .
+amo:AudienceProfile a owl:Class ; rdfs:label "读者画像（私有化部署时须脱敏）"@zh .
+
+amo:hasClaim a owl:ObjectProperty ; rdfs:domain amo:ThoughtAtom ; rdfs:range amo:Claim .
+amo:hasConcept a owl:ObjectProperty ; rdfs:domain amo:ThoughtAtom ; rdfs:range skos:Concept .
+amo:supportedBy a owl:ObjectProperty ; rdfs:domain amo:Claim ; rdfs:range amo:Evidence .
+amo:challengedBy a owl:ObjectProperty ; rdfs:domain amo:Claim ; rdfs:range amo:Evidence .
+amo:sourceRecord a owl:ObjectProperty ; rdfs:domain amo:Evidence ; rdfs:range amo:Source .
+amo:claimKind a owl:ObjectProperty ; rdfs:domain amo:Claim ; rdfs:range skos:Concept .
+amo:reviewStatus a owl:ObjectProperty ; rdfs:range skos:Concept .
+amo:relationSubject a owl:ObjectProperty ; rdfs:domain amo:RelationAssertion ; rdfs:range amo:ThoughtAtom .
+amo:relationPredicate a owl:ObjectProperty ; rdfs:domain amo:RelationAssertion ; rdfs:range skos:Concept .
+amo:relationObject a owl:ObjectProperty ; rdfs:domain amo:RelationAssertion ; rdfs:range amo:ThoughtAtom .
+amo:usesAtom a owl:ObjectProperty ; rdfs:domain amo:MediaUnit ; rdfs:range amo:ThoughtAtom .
+amo:claimText a owl:DatatypeProperty ; rdfs:domain amo:Claim ; rdfs:range rdf:langString .
+amo:scopeNote a owl:DatatypeProperty ; rdfs:domain amo:Claim ; rdfs:range rdf:langString .
+amo:evidenceText a owl:DatatypeProperty ; rdfs:domain amo:Evidence ; rdfs:range rdf:langString .
+amo:relationJustification a owl:DatatypeProperty ; rdfs:domain amo:RelationAssertion ; rdfs:range rdf:langString .
+amo:locator a owl:DatatypeProperty ; rdfs:domain amo:Source ; rdfs:range xsd:string .
+amo:revision a owl:DatatypeProperty ; rdfs:range xsd:string .
+
+# 受控值：命题分类
+amo:Empirical a skos:Concept ; skos:prefLabel "可经验验证"@zh .
+amo:Interpretive a skos:Concept ; skos:prefLabel "理论解释"@zh .
+amo:Normative a skos:Concept ; skos:prefLabel "规范主张"@zh .
+amo:Hypothetical a skos:Concept ; skos:prefLabel "待检验假说"@zh .
+amo:Experiential a skos:Concept ; skos:prefLabel "第一人称体验"@zh .
+amo:Analogical a skos:Concept ; skos:prefLabel "类比模型"@zh .
+amo:Definitional a skos:Concept ; skos:prefLabel "术语定义"@zh .
+
+# 受控值：审阅/出版状态
+amo:Draft a skos:Concept ; skos:prefLabel "草稿"@zh .
+amo:Reviewed a skos:Concept ; skos:prefLabel "人工审阅"@zh .
+amo:Published a skos:Concept ; skos:prefLabel "正式发表"@zh .
+amo:Disputed a skos:Concept ; skos:prefLabel "存在争议"@zh .
+amo:Deprecated a skos:Concept ; skos:prefLabel "已弃用（保留历史）"@zh .
+
+# 受控值：命题间关系。采用可被审核的关系实例，非裸三元组。
+amo:Supports a skos:Concept ; skos:prefLabel "提供论证支持"@zh .
+amo:Challenges a skos:Concept ; skos:prefLabel "挑战"@zh .
+amo:Qualifies a skos:Concept ; skos:prefLabel "限定适用范围"@zh .
+amo:Extends a skos:Concept ; skos:prefLabel "扩展"@zh .
+amo:DependsOn a skos:Concept ; skos:prefLabel "依赖前提"@zh .
+amo:Illustrates a skos:Concept ; skos:prefLabel "提供案例"@zh .
+amo:AnalogousTo a skos:Concept ; skos:prefLabel "类比"@zh .

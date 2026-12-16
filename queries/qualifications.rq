@@ -1,8 +1,8 @@
-PREFIX amo: <https://example.org/amo/>
+PREFIX amo: <https://example.org/amo/ontology#>
 SELECT ?claim ?qualification ?reason WHERE {
   ?link a amo:RelationAssertion ;
-        amo:relationKind amo:Qualifies ;
-        amo:subjectAtom/amo:centralClaim/amo:claimText ?qualification ;
-        amo:objectAtom/amo:centralClaim/amo:claimText ?claim ;
-        amo:rationale ?reason .
+        amo:relationPredicate amo:Qualifies ;
+        amo:relationSubject/amo:hasClaim/amo:claimText ?qualification ;
+        amo:relationObject/amo:hasClaim/amo:claimText ?claim ;
+        amo:relationJustification ?reason .
 }

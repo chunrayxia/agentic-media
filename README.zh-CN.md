@@ -1,0 +1,33 @@
+# Agentic Media Ontology (AMO) — 开放规范与参考示例 v0.1
+
+[English](README.md) · [中文技术规范](docs/AMO_Open_Technical_Spec_v0.1.md) · [英文技术规范](docs/AMO_Open_Technical_Spec_v0.1.en.md)
+
+**规范作者**　Dr. Chun Xia
+
+本项目提供一份供公开讨论的技术规范草案和一组可运行的参考示例。第 6 节以“生产力棘轮”为例，说明为什么提高劳动生产率未必能增加个人可自主支配的时间，以及制度与组织安排如何影响这一结果。
+
+## 参考文件
+
+- [OWL/RDFS 本体词汇](ontology/amo.ttl) 与 [SHACL 约束](shapes/amo-shapes.ttl)
+- 同一组示例数据的 [JSON-LD](examples/atom-productivity.jsonld) 和 [Turtle](examples/atom-productivity.ttl) 表示，包含两个思想原子、限定关系、命题、支持与挑战性资料、来源和概念
+- [SPARQL 查询](queries/qualifications.rq)，用于查看 A028 如何限定 A027
+- [验证与导出脚本](scripts/check_graph.py)、[参考包测试](tests/test_reference_kit.py)与[回归测试](tests/test_portability.py)
+- [旧版示例的迁移说明](docs/reference-kit.md)
+
+## 本地验证
+
+在项目根目录中使用 Python 3.12 虚拟环境运行以下命令。
+
+```bash
+python -m pip install -r requirements.txt
+python scripts/check_graph.py
+python -m unittest discover -s tests -v
+```
+
+脚本执行 SHACL 验证并检查两种格式的图是否等价。当前示例包含 2 个思想原子和 49 条 RDF 三元组。修改 JSON-LD 后，可运行 `python scripts/check_graph.py --export` 重新生成 Turtle 文件。
+
+所有 `https://example.org/amo/` 标识符均为占位符。正式部署前应换用项目控制的持久域名，并配置重定向和内容协商。示例中的作者身份与来源定位均为模拟元数据。结构验证通过不能证明命题为真。
+
+## 状态与许可
+
+v0.1 为讨论稿。规范、项目文档和原创示例数据采用 CC BY 4.0。本体、SHACL 约束、查询与软件采用 Apache 2.0。详见[许可说明](LICENSE.md)。

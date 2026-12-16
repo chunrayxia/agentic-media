@@ -1,0 +1,65 @@
+@prefix amo: <https://example.org/amo/ontology#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+<https://example.org/amo/id/relation/R001> a amo:RelationAssertion ;
+    prov:wasDerivedFrom <https://example.org/amo/id/source/author-note-001> ;
+    amo:relationJustification "A028解释A027的制度性限定条件，不能据此推出生产率增长一定降低闲暇。"@zh-Hans ;
+    amo:relationObject <https://example.org/amo/id/atom/A027> ;
+    amo:relationPredicate amo:Qualifies ;
+    amo:relationSubject <https://example.org/amo/id/atom/A028> ;
+    amo:reviewStatus amo:Draft .
+
+<https://example.org/amo/id/atom/A027> a amo:ThoughtAtom ;
+    dcterms:identifier "A027" ;
+    prov:wasAttributedTo <https://example.org/amo/id/agent/author> ;
+    amo:hasClaim <https://example.org/amo/id/claim/C027> ;
+    amo:hasConcept <https://example.org/amo/id/concept/productivity>,
+        <https://example.org/amo/id/concept/time-sovereignty> ;
+    amo:reviewStatus amo:Draft ;
+    amo:revision "0.1.0" .
+
+<https://example.org/amo/id/atom/A028> a amo:ThoughtAtom ;
+    dcterms:identifier "A028" ;
+    prov:wasAttributedTo <https://example.org/amo/id/agent/author> ;
+    amo:hasClaim <https://example.org/amo/id/claim/C028> ;
+    amo:hasConcept <https://example.org/amo/id/concept/time-sovereignty> ;
+    amo:reviewStatus amo:Draft ;
+    amo:revision "0.1.0" .
+
+<https://example.org/amo/id/claim/C027> a amo:Claim ;
+    prov:wasDerivedFrom <https://example.org/amo/id/source/author-note-001> ;
+    amo:challengedBy <https://example.org/amo/id/evidence/qualification-001> ;
+    amo:claimKind amo:Interpretive ;
+    amo:claimText "劳动生产率提高，并不必然增加个人可自主支配的时间。"@zh-Hans ;
+    amo:scopeNote "这是对技术、组织与分配关系的非必然性判断，不是声称所有组织中的闲暇时间都会减少。"@zh-Hans ;
+    amo:supportedBy <https://example.org/amo/id/evidence/argument-001> .
+
+<https://example.org/amo/id/claim/C028> a amo:Claim ;
+    prov:wasDerivedFrom <https://example.org/amo/id/source/author-note-001> ;
+    amo:claimKind amo:Interpretive ;
+    amo:claimText "生产效率收益能否转化为劳动者的自主时间，取决于具体的制度和组织安排。"@zh-Hans ;
+    amo:scopeNote "这一命题描述潜在的分配机制，不对某一国家、行业或企业的结果作普遍断言。"@zh-Hans .
+
+<https://example.org/amo/id/concept/productivity> a skos:Concept ;
+    skos:prefLabel "劳动生产率"@zh-Hans .
+
+<https://example.org/amo/id/evidence/argument-001> a amo:Evidence ;
+    amo:evidenceText "如果组织将效率提升转化为更多任务或更高考核指标，个体的可支配时间未必增加。这是一项机制论证，不是实测统计数据。"@zh-Hans ;
+    amo:sourceRecord <https://example.org/amo/id/source/author-note-001> .
+
+<https://example.org/amo/id/evidence/qualification-001> a amo:Evidence ;
+    amo:evidenceText "如果工时受到制度约束，并且效率收益主要转化为缩短工时，个人自主时间就可能增加。这是适用边界，不是对核心命题的逻辑否定。"@zh-Hans ;
+    amo:sourceRecord <https://example.org/amo/id/source/author-note-001> .
+
+<https://example.org/amo/id/agent/author> a prov:Agent ;
+    dcterms:title "原始作者（演示身份）"@zh-Hans .
+
+<https://example.org/amo/id/concept/time-sovereignty> a skos:Concept ;
+    skos:prefLabel "时间主权"@zh-Hans .
+
+<https://example.org/amo/id/source/author-note-001> a amo:Source ;
+    dcterms:title "作者关于生产力与时间主权的论述（演示用占位来源）"@zh-Hans ;
+    amo:locator "DEMO: replace with verified source URI and section anchor before publication" .
+

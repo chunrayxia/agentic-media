@@ -1,39 +1,35 @@
 {
   "@context": {
-    "amo": "https://example.org/amo/",
+    "amo": "https://example.org/amo/ontology#",
+    "id": "https://example.org/amo/id/",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
     "skos": "http://www.w3.org/2004/02/skos/core#",
+    "dcterms": "http://purl.org/dc/terms/",
     "prov": "http://www.w3.org/ns/prov#",
-    "dct": "http://purl.org/dc/terms/",
-    "id": "https://example.org/amo/id/"
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
   },
   "@graph": [
     {
-      "@id": "id:source/section6",
-      "@type": "amo:Source",
-      "amo:locator": "docs/AMO_Open_Technical_Spec_v0.1.md §6",
-      "dct:creator": "Dr. Chun Xia",
-      "dct:title": "Agentic Media Ontology v0.1.0 — discussion draft"
-    },
-    {
-      "@id": "id:concept/ratchet",
-      "@type": "skos:Concept",
-      "skos:prefLabel": {
-        "@value": "生产力棘轮",
-        "@language": "zh-Hans"
-      }
-    },
-    {
       "@id": "id:atom/A027",
       "@type": "amo:ThoughtAtom",
-      "amo:centralClaim": {
+      "dcterms:identifier": "A027",
+      "amo:revision": "0.1.0",
+      "amo:reviewStatus": {
+        "@id": "amo:Draft"
+      },
+      "amo:hasClaim": {
         "@id": "id:claim/C027"
       },
-      "amo:concept": {
-        "@id": "id:concept/ratchet"
-      },
-      "amo:revision": "0.1.0",
-      "amo:status": {
-        "@id": "amo:Draft"
+      "amo:hasConcept": [
+        {
+          "@id": "id:concept/productivity"
+        },
+        {
+          "@id": "id:concept/time-sovereignty"
+        }
+      ],
+      "prov:wasAttributedTo": {
+        "@id": "id:agent/author"
       }
     },
     {
@@ -43,15 +39,15 @@
         "@value": "劳动生产率提高，并不必然增加个人可自主支配的时间。",
         "@language": "zh-Hans"
       },
-      "amo:scopeNote": {
-        "@value": "这不是声称所有组织中的闲暇时间都会减少。",
-        "@language": "zh-Hans"
-      },
       "amo:claimKind": {
         "@id": "amo:Interpretive"
       },
+      "amo:scopeNote": {
+        "@value": "这是对技术、组织与分配关系的非必然性判断，不是声称所有组织中的闲暇时间都会减少。",
+        "@language": "zh-Hans"
+      },
       "prov:wasDerivedFrom": {
-        "@id": "id:source/section6"
+        "@id": "id:source/author-note-001"
       },
       "amo:supportedBy": {
         "@id": "id:evidence/argument-001"
@@ -61,80 +57,117 @@
       }
     },
     {
+      "@id": "id:evidence/argument-001",
+      "@type": "amo:Evidence",
+      "amo:evidenceText": {
+        "@value": "如果组织将效率提升转化为更多任务或更高考核指标，个体的可支配时间未必增加。这是一项机制论证，不是实测统计数据。",
+        "@language": "zh-Hans"
+      },
+      "amo:sourceRecord": {
+        "@id": "id:source/author-note-001"
+      }
+    },
+    {
+      "@id": "id:evidence/qualification-001",
+      "@type": "amo:Evidence",
+      "amo:evidenceText": {
+        "@value": "如果工时受到制度约束，并且效率收益主要转化为缩短工时，个人自主时间就可能增加。这是适用边界，不是对核心命题的逻辑否定。",
+        "@language": "zh-Hans"
+      },
+      "amo:sourceRecord": {
+        "@id": "id:source/author-note-001"
+      }
+    },
+    {
+      "@id": "id:source/author-note-001",
+      "@type": "amo:Source",
+      "dcterms:title": {
+        "@value": "作者关于生产力与时间主权的论述（演示用占位来源）",
+        "@language": "zh-Hans"
+      },
+      "amo:locator": "DEMO: replace with verified source URI and section anchor before publication"
+    },
+    {
+      "@id": "id:concept/productivity",
+      "@type": "skos:Concept",
+      "skos:prefLabel": {
+        "@value": "劳动生产率",
+        "@language": "zh-Hans"
+      }
+    },
+    {
+      "@id": "id:concept/time-sovereignty",
+      "@type": "skos:Concept",
+      "skos:prefLabel": {
+        "@value": "时间主权",
+        "@language": "zh-Hans"
+      }
+    },
+    {
+      "@id": "id:agent/author",
+      "@type": "prov:Agent",
+      "dcterms:title": {
+        "@value": "原始作者（演示身份）",
+        "@language": "zh-Hans"
+      }
+    },
+    {
       "@id": "id:atom/A028",
       "@type": "amo:ThoughtAtom",
-      "amo:centralClaim": {
+      "dcterms:identifier": "A028",
+      "amo:revision": "0.1.0",
+      "amo:reviewStatus": {
+        "@id": "amo:Draft"
+      },
+      "amo:hasClaim": {
         "@id": "id:claim/C028"
       },
-      "amo:concept": {
-        "@id": "id:concept/ratchet"
+      "amo:hasConcept": {
+        "@id": "id:concept/time-sovereignty"
       },
-      "amo:revision": "0.1.0",
-      "amo:status": {
-        "@id": "amo:Draft"
+      "prov:wasAttributedTo": {
+        "@id": "id:agent/author"
       }
     },
     {
       "@id": "id:claim/C028",
       "@type": "amo:Claim",
       "amo:claimText": {
-        "@value": "在某些工时规则和收益分配条件下，效率提高也可能增加个人闲暇。",
-        "@language": "zh-Hans"
-      },
-      "amo:scopeNote": {
-        "@value": "仅讨论劳动者能够分享效率收益并减少工时的情形。",
+        "@value": "生产效率收益能否转化为劳动者的自主时间，取决于具体的制度和组织安排。",
         "@language": "zh-Hans"
       },
       "amo:claimKind": {
         "@id": "amo:Interpretive"
       },
-      "prov:wasDerivedFrom": {
-        "@id": "id:source/section6"
-      }
-    },
-    {
-      "@id": "id:evidence/argument-001",
-      "@type": "amo:Evidence",
-      "prov:wasDerivedFrom": {
-        "@id": "id:source/section6"
-      },
-      "dct:description": {
-        "@value": "效率提高后，组织可能提高任务要求。",
+      "amo:scopeNote": {
+        "@value": "这一命题描述潜在的分配机制，不对某一国家、行业或企业的结果作普遍断言。",
         "@language": "zh-Hans"
-      }
-    },
-    {
-      "@id": "id:evidence/qualification-001",
-      "@type": "amo:Evidence",
-      "prov:wasDerivedFrom": {
-        "@id": "id:source/section6"
       },
-      "dct:description": {
-        "@value": "在某些工时规则和收益分配条件下，效率提高也可能增加个人闲暇。",
-        "@language": "zh-Hans"
+      "prov:wasDerivedFrom": {
+        "@id": "id:source/author-note-001"
       }
     },
     {
-      "@id": "id:relation/R1",
+      "@id": "id:relation/R001",
       "@type": "amo:RelationAssertion",
-      "amo:subjectAtom": {
+      "amo:relationSubject": {
         "@id": "id:atom/A028"
       },
-      "amo:objectAtom": {
-        "@id": "id:atom/A027"
-      },
-      "amo:relationKind": {
+      "amo:relationPredicate": {
         "@id": "amo:Qualifies"
       },
-      "amo:rationale": {
-        "@value": "增加闲暇是一种可能的结果。原命题只否定必然性。",
+      "amo:relationObject": {
+        "@id": "id:atom/A027"
+      },
+      "amo:relationJustification": {
+        "@value": "A028解释A027的制度性限定条件，不能据此推出生产率增长一定降低闲暇。",
         "@language": "zh-Hans"
       },
-      "amo:status": {
+      "amo:reviewStatus": {
         "@id": "amo:Draft"
       },
       "prov:wasDerivedFrom": {
-        "@id": "id:source/section6"
+        "@id": "id:source/author-note-001"
       }
     }
   ]

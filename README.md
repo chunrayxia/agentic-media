@@ -22,17 +22,23 @@ Suppose a team finishes its work in half the time. Does everyone get the afterno
 
 ```mermaid
 flowchart LR
-  A28["A028 · Possible gain in free time"] -->|qualifies| A27["A027 · No guarantee of free time"]
+  A28["A028 · Working arrangements matter"] -->|qualifies| A27["A027 · No guarantee of free time"]
   A27 -->|central claim| C["C027 · Interpretation"]
   C -->|supported by| S["Higher workload targets"]
   C -->|challenged by| Q["Shorter working hours"]
-  S --> D["Draft §6"]
+  S --> D["Demo source · author-note-001"]
   Q --> D
 ```
 
-[Section 6](docs/AMO_Open_Technical_Spec_v0.1.md) supplies the argument and qualification. The example records both as draft interpretations. The source identifies the passage where the argument appears. Independent empirical verification remains open.
+[Section 6](docs/AMO_Open_Technical_Spec_v0.1.md) supplies the argument and qualification. The example records both as draft interpretations. The kit uses a simulated author and a placeholder source locator to demonstrate provenance. Neither claim has independent empirical verification.
 
-## Run the example
+## AMO v0.1 Open Reference Kit
+
+[中文使用说明](README.zh-CN.md) · [JSON-LD](examples/atom-productivity.jsonld) · [Turtle](examples/atom-productivity.ttl) · [Migration notes](docs/reference-kit.md)
+
+The kit supplies the example data and vocabulary for this discussion draft. Its namespace differs from the earlier demo. If you wrote queries against the previous version, see the migration notes.
+
+### Run the example
 
 From the repository root with Python 3.12, run these commands in a virtual environment.
 
@@ -42,12 +48,12 @@ python scripts/check_graph.py
 python -m unittest discover -s tests -v
 ```
 
-Expect `Conforms: True`, followed by the claim, qualification and rationale in Chinese. The [SPARQL query](queries/qualifications.rq) follows the relationship from the qualifying atom to the claim it limits. No model credentials are needed.
+Expect `Conforms: True`, a report of 2 atoms and 49 triples, then the claim, qualification and rationale in Chinese. The [SPARQL query](queries/qualifications.rq) follows the relationship from the qualifying atom to the claim it limits. No model credentials are needed. After editing the JSON-LD, run `python scripts/check_graph.py --export` to regenerate the Turtle file.
 
 ## What is included
 
 - The [Chinese original](docs/AMO_Open_Technical_Spec_v0.1.md) and [English translation](docs/AMO_Open_Technical_Spec_v0.1.en.md) share the same section numbering and license.
-- The [OWL vocabulary](ontology/amo.ttl), [SHACL constraints](shapes/amo-shapes.ttl) and [JSON-LD example](examples/atom-productivity.jsonld) are a new demonstration derived from sections 3–6. The vocabulary names outside the excerpt, A028 wording and relationship record are provisional. All example.org identifiers are illustrative.
+- The [OWL vocabulary](ontology/amo.ttl), [SHACL constraints](shapes/amo-shapes.ttl) and example data implement the reference kit with additional validation for sources, concepts and media units. All example.org identifiers are illustrative.
 - The [tests](tests/test_portability.py) check graph preservation through Turtle and JSON-LD, relationship direction, draft status and rejection of malformed records.
 
 The demo covers part of section 15. Structural validation cannot determine whether a claim is true. Cross-model performance and hallucination reduction remain research questions.

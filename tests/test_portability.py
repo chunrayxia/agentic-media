@@ -3,7 +3,7 @@ from rdflib import Graph, Namespace, PROV, RDF
 from rdflib.compare import isomorphic
 from scripts.check_graph import AMO, example, check, qualifications
 
-ID = Namespace(str(AMO) + 'id/')
+ID = Namespace('https://example.org/amo/id/')
 
 
 class Demo(unittest.TestCase):
@@ -25,12 +25,12 @@ class Demo(unittest.TestCase):
         self.assertEqual(rows[0].qualification, self.g.value(ID['claim/C028'], AMO.claimText))
 
     def test_second_claim(self):
-        self.g.add((ID['atom/A027'], AMO.centralClaim, ID['claim/C028']))
+        self.g.add((ID['atom/A027'], AMO.hasClaim, ID['claim/C028']))
         self.assertFalse(check(self.g)[0])
 
     def test_missing_fields(self):
         for subject, field in [('claim/C027', PROV.wasDerivedFrom), ('claim/C027', AMO.scopeNote),
-                               ('relation/R1', AMO.rationale), ('atom/A027', AMO.centralClaim)]:
+                               ('relation/R001', AMO.relationJustification), ('atom/A027', AMO.hasClaim)]:
             with self.subTest(field=field):
                 graph = example()
                 graph.remove((ID[subject], field, None))
@@ -40,4 +40,4 @@ class Demo(unittest.TestCase):
         atoms = set(self.g.subjects(RDF.type, AMO.ThoughtAtom))
         self.assertEqual(atoms, {ID['atom/A027'], ID['atom/A028']})
         for atom in atoms:
-            self.assertEqual(set(self.g.objects(atom, AMO.status)), {AMO.Draft})
+            self.assertEqual(set(self.g.objects(atom, AMO.reviewStatus)), {AMO.Draft})
