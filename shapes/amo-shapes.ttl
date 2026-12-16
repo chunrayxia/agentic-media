@@ -1,0 +1,55 @@
+@prefix amo: <https://example.org/amo/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+amo:ThoughtAtomShape a sh:NodeShape ;
+  sh:targetClass amo:ThoughtAtom ;
+  sh:nodeKind sh:IRI ;
+  sh:property [ sh:path amo:centralClaim ; sh:class amo:Claim ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path amo:concept ; sh:class skos:Concept ; sh:minCount 1 ] ;
+  sh:property [ sh:path amo:revision ; sh:nodeKind sh:Literal ; sh:minLength 1 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path amo:status ; sh:in ( amo:Draft amo:Reviewed amo:Published amo:Disputed amo:Deprecated ) ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+amo:ClaimShape a sh:NodeShape ;
+  sh:targetClass amo:Claim ;
+  sh:nodeKind sh:IRI ;
+  sh:property [ sh:path amo:claimText ; sh:nodeKind sh:Literal ; sh:minLength 1 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path amo:claimKind ; sh:in ( amo:Empirical amo:Interpretive amo:Normative amo:Hypothetical amo:Experiential amo:Analogical amo:Definitional ) ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path amo:scopeNote ; sh:nodeKind sh:Literal ; sh:minLength 1 ; sh:minCount 1 ] ;
+  sh:property [ sh:path prov:wasDerivedFrom ; sh:class amo:Source ; sh:minCount 1 ] ;
+  sh:property [ sh:path amo:supportedBy ; sh:class amo:Evidence ] ;
+  sh:property [ sh:path amo:challengedBy ; sh:class amo:Evidence ] .
+
+amo:EvidenceShape a sh:NodeShape ;
+  sh:targetClass amo:Evidence ;
+  sh:nodeKind sh:IRI ;
+  sh:property [ sh:path dct:description ; sh:nodeKind sh:Literal ; sh:minLength 1 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path prov:wasDerivedFrom ; sh:class amo:Source ; sh:minCount 1 ] .
+
+amo:SourceShape a sh:NodeShape ;
+  sh:targetClass amo:Source ;
+  sh:nodeKind sh:IRI ;
+  sh:property [ sh:path dct:title ; sh:nodeKind sh:Literal ; sh:minLength 1 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path amo:locator ; sh:nodeKind sh:Literal ; sh:minLength 1 ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+amo:RelationAssertionShape a sh:NodeShape ;
+  sh:targetClass amo:RelationAssertion ;
+  sh:nodeKind sh:IRI ;
+  sh:property [ sh:path amo:subjectAtom ; sh:class amo:ThoughtAtom ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path amo:objectAtom ; sh:class amo:ThoughtAtom ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path amo:relationKind ; sh:in ( amo:Supports amo:Challenges amo:Qualifies amo:Extends amo:DependsOn amo:Illustrates amo:AnalogousTo ) ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path amo:rationale ; sh:nodeKind sh:Literal ; sh:minLength 1 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path prov:wasDerivedFrom ; sh:class amo:Source ; sh:minCount 1 ] ;
+  sh:property [ sh:path amo:status ; sh:in ( amo:Draft amo:Reviewed amo:Published amo:Disputed amo:Deprecated ) ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+amo:ConceptShape a sh:NodeShape ;
+  sh:targetClass skos:Concept ;
+  sh:nodeKind sh:IRI ;
+  sh:property [ sh:path skos:prefLabel ; sh:nodeKind sh:Literal ; sh:minLength 1 ; sh:minCount 1 ] .
+
+amo:MediaUnitShape a sh:NodeShape ;
+  sh:targetClass amo:MediaUnit ;
+  sh:nodeKind sh:IRI ;
+  sh:property [ sh:path amo:usesAtom ; sh:class amo:ThoughtAtom ; sh:minCount 1 ] .
