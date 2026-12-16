@@ -8,7 +8,7 @@ Agentic Media explores how readers can question a book, follow an argument back 
 
 **v0.1.0 · Discussion draft · 15 December 2026**
 
-[阅读中文技术规范](docs/AMO_Open_Technical_Spec_v0.1.md) · [Explore the example](examples/atom-productivity.jsonld) · [Contribute](CONTRIBUTING.md) · [Licenses](LICENSE.md)
+[English specification](docs/AMO_Open_Technical_Spec_v0.1.en.md) · [阅读中文技术规范](docs/AMO_Open_Technical_Spec_v0.1.md) · [Explore the example](examples/atom-productivity.jsonld) · [Contribute](CONTRIBUTING.md) · [Licenses](LICENSE.md)
 
 AMO gives a claim a stable identity so readers can trace its meaning, scope and sources across articles, models and media. A **ThoughtAtom** carries one central claim. A **MediaUnit** can bring several atoms together in a story or lesson.
 
@@ -46,7 +46,7 @@ Expect `Conforms: True`, followed by the claim, qualification and rationale in C
 
 ## What is included
 
-- The original [Chinese specification](docs/AMO_Open_Technical_Spec_v0.1.md) includes the project license notice.
+- The [Chinese original](docs/AMO_Open_Technical_Spec_v0.1.md) and [English translation](docs/AMO_Open_Technical_Spec_v0.1.en.md) share the same section numbering and license.
 - The [OWL vocabulary](ontology/amo.ttl), [SHACL constraints](shapes/amo-shapes.ttl) and [JSON-LD example](examples/atom-productivity.jsonld) are a new demonstration derived from sections 3–6. The vocabulary names outside the excerpt, A028 wording and relationship record are provisional. All example.org identifiers are illustrative.
 - The [tests](tests/test_portability.py) check graph preservation through Turtle and JSON-LD, relationship direction, draft status and rejection of malformed records.
 

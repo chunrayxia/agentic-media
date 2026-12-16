@@ -1,4 +1,7 @@
 # Agentic Media Ontology (AMO)
+
+[Read in English](AMO_Open_Technical_Spec_v0.1.en.md)
+
 ## 一种基于思想原子的、模型无关的开放知识工程体系
 
 **作者**　Dr. Chun Xia
