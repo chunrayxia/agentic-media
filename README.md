@@ -2,6 +2,12 @@
 
 Agentic Media explores how readers can question a book, follow an argument back to its source, and examine competing interpretations. The first component is the **Agentic Media Ontology (AMO)**. Media agents for Dr. Chun Xia’s book on Techno-anthropology are planned.
 
+## Proposed architecture · AMO v0.2
+
+[English overview](docs/AMO_v0.2_overview.en.md) · [中文架构草案](docs/AMO_v0.2_Knowledge_Factory_and_Media_Runtime.md)
+
+The discussion draft describes how editors could review claims and how a reader application could use them in answers. It builds on the v0.1 specification and reference kit below. The compiler and media runtime are proposed components.
+
 ## Agentic Media Ontology (AMO)
 
 **Specification by Dr. Chun Xia**

@@ -6,6 +6,12 @@
 
 本项目提供一份供公开讨论的技术规范草案和一组可运行的参考示例。第 6 节以“生产力棘轮”为例，说明为什么提高劳动生产率未必能增加个人可自主支配的时间，以及制度与组织安排如何影响这一结果。
 
+## AMO v0.2 系统架构讨论稿
+
+[知识工厂与 Agentic Media 运行时](docs/AMO_v0.2_Knowledge_Factory_and_Media_Runtime.md) · [English overview](docs/AMO_v0.2_overview.en.md)
+
+本稿说明如何把研究资料整理为可审核的思想原子，再为不同读者生成可追溯的回答。v0.1 仍是本体语义规范和可运行参考示例的版本。编译器与媒体运行时尚处于设计阶段。
+
 ## 参考文件
 
 - [OWL/RDFS 本体词汇](ontology/amo.ttl) 与 [SHACL 约束](shapes/amo-shapes.ttl)
