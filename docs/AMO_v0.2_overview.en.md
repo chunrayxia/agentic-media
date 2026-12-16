@@ -2,7 +2,7 @@
 
 **English overview of Dr. Chun Xia’s [Chinese architecture draft](AMO_v0.2_Knowledge_Factory_and_Media_Runtime.md)** · [Full English translation](AMO_v0.2_Knowledge_Factory_and_Media_Runtime.en.md) · 15 December 2026 · [CC BY 4.0](../LICENSE.md)
 
-This overview summarizes a proposed architecture for Agentic Media. The [v0.1 specification](AMO_Open_Technical_Spec_v0.1.en.md) still defines the semantics. The [reference kit](reference-kit.md) demonstrates graph validation and portability. The services below are proposals.
+This overview summarizes a proposed architecture for Agentic Media. The [v0.1 specification](AMO_Open_Technical_Spec_v0.1.en.md) still defines the semantics. The [reference kit](reference-kit.md) demonstrates graph validation and portability. The [local compiler prototype](compiler.md) implements a first pass at packet assembly. The hosted services below remain proposals.
 
 ## One question, two audiences
 

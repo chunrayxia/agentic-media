@@ -10,7 +10,20 @@
 
 [知识工厂与 Agentic Media 运行时](docs/AMO_v0.2_Knowledge_Factory_and_Media_Runtime.md) · [English translation](docs/AMO_v0.2_Knowledge_Factory_and_Media_Runtime.en.md)
 
-本稿说明如何把研究资料整理为可审核的思想原子，再为不同读者生成可追溯的回答。v0.1 仍是本体语义规范和可运行参考示例的版本。编译器与媒体运行时尚处于设计阶段。
+本稿说明如何把研究资料整理为可审核的思想原子，再为不同读者生成可追溯的回答。v0.1 仍是本体语义规范和可运行参考示例的版本。编译器已有本地原型，完整媒体运行时仍处于设计阶段。
+
+## 试用 AMO 编译器
+
+[使用指南](docs/compiler.md) · [示例知识包](examples/packet-productivity.json) · [Python 源码](scripts/compile_packet.py)
+
+在仓库根目录使用 Python 3.12 虚拟环境运行以下命令，无需 API 密钥。
+
+```sh
+python -m pip install -r requirements.txt
+python -m scripts.compile_packet --demo --language zh-Hans --audience parent "生产率提高为什么不一定增加自由时间？"
+```
+
+原型将 A027、限定它的 A028、正反论据和来源定位编译为 JSON 知识包。示例来源尚未核实，严格模式会拒绝该草稿。演示模式仅供查看，不会调用模型生成回答。
 
 ## 参考文件
 

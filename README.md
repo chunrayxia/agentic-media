@@ -2,11 +2,24 @@
 
 Agentic Media explores how readers can question a book, follow an argument back to its source, and examine competing interpretations. The first component is the **Agentic Media Ontology (AMO)**. Media agents for Dr. Chun Xia’s book on Techno-anthropology are planned.
 
+## Try the AMO Compiler
+
+[Quick start and approval rules](docs/compiler.md) · [Sample KnowledgePacket](examples/packet-productivity.json) · [Python source](scripts/compile_packet.py)
+
+From the repository root, use Python 3.12 in a virtual environment. No model credentials are needed.
+
+```sh
+python -m pip install -r requirements.txt
+python -m scripts.compile_packet --demo --audience engineer "Why am I still busy when I code faster?"
+```
+
+The offline prototype retrieves A027, follows the qualification from A028 and packages both claims with evidence and source locators. The example is a draft. Strict mode refuses it unless you explicitly switch to inspection with `--demo`. The compiler produces JSON for a future model adapter.
+
 ## Proposed architecture · AMO v0.2
 
 [English architecture draft](docs/AMO_v0.2_Knowledge_Factory_and_Media_Runtime.en.md) · [Overview](docs/AMO_v0.2_overview.en.md) · [中文架构草案](docs/AMO_v0.2_Knowledge_Factory_and_Media_Runtime.md)
 
-The discussion draft describes how editors could review claims and how a reader application could use them in answers. It builds on the v0.1 specification and reference kit below. The compiler and media runtime are proposed components.
+The discussion draft describes how editors could review claims and how a reader application could use them in answers. It builds on the v0.1 specification and reference kit below. The prototype implements the first compiler workflow. The full media runtime remains a proposal.
 
 ## Agentic Media Ontology (AMO)
 
