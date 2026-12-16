@@ -1,6 +1,6 @@
 # AMO v0.2 — 知识工厂与 Agentic Media 运行时系统架构
 
-**作者**　Dr. Chun Xia · [English overview](AMO_v0.2_overview.en.md) · [v0.1 中文规范](AMO_Open_Technical_Spec_v0.1.md) · [CC BY 4.0](../LICENSE.md)
+**作者**　Dr. Chun Xia · [English translation](AMO_v0.2_Knowledge_Factory_and_Media_Runtime.en.md) · [v0.1 中文规范](AMO_Open_Technical_Spec_v0.1.md) · [CC BY 4.0](../LICENSE.md)
 
 > **阅读提示**　本稿讨论系统架构。当前仓库提供 v0.1 参考示例。第 14–15 节描述后续计划，文中的评测与成本目标仍需实测。
 
@@ -375,6 +375,7 @@ agentic-media/
 │   ├── AMO_Open_Technical_Spec_v0.1.md
 │   ├── AMO_Open_Technical_Spec_v0.1.en.md
 │   ├── AMO_v0.2_Knowledge_Factory_and_Media_Runtime.md
+│   ├── AMO_v0.2_Knowledge_Factory_and_Media_Runtime.en.md
 │   └── ADRs/
 ├── ontology/
 │   └── amo.ttl

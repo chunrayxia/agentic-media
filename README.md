@@ -4,7 +4,7 @@ Agentic Media explores how readers can question a book, follow an argument back 
 
 ## Proposed architecture · AMO v0.2
 
-[English overview](docs/AMO_v0.2_overview.en.md) · [中文架构草案](docs/AMO_v0.2_Knowledge_Factory_and_Media_Runtime.md)
+[English architecture draft](docs/AMO_v0.2_Knowledge_Factory_and_Media_Runtime.en.md) · [Overview](docs/AMO_v0.2_overview.en.md) · [中文架构草案](docs/AMO_v0.2_Knowledge_Factory_and_Media_Runtime.md)
 
 The discussion draft describes how editors could review claims and how a reader application could use them in answers. It builds on the v0.1 specification and reference kit below. The compiler and media runtime are proposed components.
 

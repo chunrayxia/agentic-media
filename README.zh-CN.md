@@ -8,7 +8,7 @@
 
 ## AMO v0.2 系统架构讨论稿
 
-[知识工厂与 Agentic Media 运行时](docs/AMO_v0.2_Knowledge_Factory_and_Media_Runtime.md) · [English overview](docs/AMO_v0.2_overview.en.md)
+[知识工厂与 Agentic Media 运行时](docs/AMO_v0.2_Knowledge_Factory_and_Media_Runtime.md) · [English translation](docs/AMO_v0.2_Knowledge_Factory_and_Media_Runtime.en.md)
 
 本稿说明如何把研究资料整理为可审核的思想原子，再为不同读者生成可追溯的回答。v0.1 仍是本体语义规范和可运行参考示例的版本。编译器与媒体运行时尚处于设计阶段。
 
