@@ -1,7 +1,7 @@
 """Build a single offline reader from the pinned AMO demo and its previews."""
 
 import json
-from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from runtime.preview import preview
 from runtime.verifier import answer_result
@@ -49,4 +49,9 @@ def build():
 
 
 if __name__ == "__main__":
-    Path(ROOT / "docs/index.html").write_text(build(), encoding="utf8")
+    html = build().encode("utf8")
+    (ROOT / "docs/index.html").write_bytes(html)
+    with ZipFile(ROOT / "book/Agentic-Book.zip", "w") as archive:
+        entry = ZipInfo("Agentic-Book.html")
+        entry.external_attr = 0o100644 << 16
+        archive.writestr(entry, html, compress_type=ZIP_DEFLATED)

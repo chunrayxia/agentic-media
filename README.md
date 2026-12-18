@@ -1,6 +1,16 @@
 # Agentic Media
 
-Agentic Media explores how readers can question a book, follow an argument back to its source, and examine competing interpretations. The first component is the **Agentic Media Ontology (AMO)**. Media agents for Dr. Chun Xia’s book on Techno-anthropology are planned.
+Agentic Media explores how readers can question a book, follow an argument back to its source, and examine competing interpretations. The first component is the **Agentic Media Ontology (AMO)**. Try a chapter from Dr. Chun Xia’s Techno-anthropology project.
+
+## Agentic Book · Where does the time go?
+
+**[Download the browser demo (ZIP)](https://raw.githubusercontent.com/chunrayxia/agentic-media/main/book/Agentic-Book.zip)** · [中文说明](README.zh-CN.md) · [Build guide](book/README.md)
+
+Unzip the file and open **Agentic-Book.html** in a browser. Choose General, Engineer, Parent or Student. Select A027 or A028 to inspect the claims, then follow the evidence trail. Switch to Chinese at any time.
+
+[![Agentic Book desktop preview](book/preview.png)](https://raw.githubusercontent.com/chunrayxia/agentic-media/main/book/Agentic-Book.zip)
+
+This one-chapter demo uses prepared passages and local keyword matching. Its evidence is illustrative and the source is simulated. No sign-in, API key or server is required.
 
 ## From a question to a traceable answer
 

@@ -6,6 +6,12 @@
 
 本项目提供一份供公开讨论的技术规范草案和一组可运行的参考示例。第 6 节以“生产力棘轮”为例，说明为什么提高劳动生产率未必能增加个人可自主支配的时间，以及制度与组织安排如何影响这一结果。
 
+## 技术人类学 · 省下的时间去哪儿了？
+
+**[下载浏览器演示版（ZIP）](https://raw.githubusercontent.com/chunrayxia/agentic-media/main/book/Agentic-Book.zip)** · [构建说明](book/README.md)
+
+解压后用浏览器打开 **Agentic-Book.html**，点击右上角的“中文”即可阅读。切换通用、工程师、家长或学生视角，点击 A027 或 A028 查看原子、限定条件、论据和模拟来源。演示仅含一章，使用本地关键词匹配与预设回答，无需登录、安装或 API 密钥。
+
 ## AMO v0.2 系统架构讨论稿
 
 [知识工厂与 Agentic Media 运行时](docs/AMO_v0.2_Knowledge_Factory_and_Media_Runtime.md) · [English translation](docs/AMO_v0.2_Knowledge_Factory_and_Media_Runtime.en.md)
