@@ -17,7 +17,7 @@ python -m scripts.compile_packet --demo --graph examples/atom-productivity.ttl A
 
 In the first example, look at `knowledge[0]`. A027 says that higher productivity does **not necessarily** increase discretionary time. The supporting argument describes rising targets. The challenge describes shorter hours. A028 qualifies A027 by identifying the role of institutional arrangements. The compiler retains both sides and the direction of the link. The identifiers come from the v0.1 kit, so A028 is distinct from the RFC's illustrative AT-028.
 
-The demo is for inspection only. The simulated source appears with `verified: false` and the packet sets `eligible_for_generation: false`. The presentation plan varies by audience. The language option specifies the desired output language for a future adapter. Original claims and evidence stay in their source language.
+The demo is for inspection only. The simulated source appears with `verified: false` and the packet sets `eligible_for_generation: false`. The presentation plan varies by audience. The language option specifies the desired output language for the reader runtime. Original claims and evidence stay in their source language.
 
 ### 中文快速说明
 
@@ -29,7 +29,7 @@ The demo is for inspection only. The simulated source appears with `verified: fa
 
 1. **Locate.** Validate the graph against the kit’s SHACL shapes. Require distinct atom IDs. Match an exact ID or rank by claim terms and concept labels. English words, Chinese character pairs and a small bilingual glossary support the kit. Ties use atom ID. An unrelated question can yield `no_match`. Lexical overlap alone cannot establish relevance.
 2. **Constrain.** Check the focus and all incoming and outgoing one-hop assertions, their endpoints and sources. Reject the request if the selected neighborhood fails policy. The compiler does not silently omit a contested link or retry a weaker candidate.
-3. **Plan.** Put the focus first, then adjacent atoms ordered by ID. Preserve the direction of each relationship. Select presentation guidance for `general`, `engineer` or `parent`. Only the focus gets a full one-hop expansion. Multi-hop reasoning remains out of scope.
+3. **Plan.** Put the focus first, then adjacent atoms ordered by ID. Preserve the direction of each relationship. Select presentation guidance for `general`, `engineer` `student` or `parent`. Only the focus gets a full one-hop expansion. Multi-hop reasoning remains out of scope.
 4. **Package.** Emit the request, retrieval and answer plans, original claims and scopes, attribution, evidence, relationships, citation manifest and generation rules. The default maximum is six atoms. Set `--max-atoms` from 1 to 8. A one-atom budget refuses the two-atom example. A second limit of 32 KiB applies to the unindented UTF-8 JSON before pretty printing.
 
 ## Strict mode and editorial approval
@@ -70,7 +70,7 @@ python -c "from pathlib import Path; from scripts.compile_packet import load_gra
 
 The release ID hashes RDFLib's isomorphic graph digest. Equivalent graphs in the two supported serializations share an ID under the pinned dependency versions. Any graph change requires review of the new digest. The ID is a content check, not a signature.
 
-Strict mode requires `Published` atoms and relationships. Each selected source IRI must have a matching locator, a nonempty license and explicit boolean approvals for both public use and verification. The kit's DEMO locator is denied. These fields record an editor's decision. The compiler cannot check rights, read the cited passage or prove entailment. A passing packet is eligible for downstream processing only. A future Answer Verifier must still check generated assertions.
+Strict mode requires `Published` atoms and relationships. Each selected source IRI must have a matching locator, a nonempty license and explicit boolean approvals for both public use and verification. The kit's DEMO locator is denied. These fields record an editor's decision. The compiler cannot check rights, read the cited passage or prove entailment. A passing packet is eligible for downstream processing only. The [Answer Verifier](runtime.md) checks generated assertions against this packet.
 
 **Trust boundary.** Use only trusted, prefiltered public input files. Never let a reader supply the approval manifest or set demo mode in a public service. This CLI has no authentication, signature verification or per-user permissions. It accepts local Turtle and the kit's JSON-LD subset with absolute IRIs and inline prefix definitions. Do not use it as a sandbox for arbitrary RDF. Packets echo the question, so keep personal queries out of public artifacts.
 
@@ -80,4 +80,4 @@ Strict mode requires `Published` atoms and relationships. Each selected source I
 python -m unittest discover -s tests -v
 ```
 
-The [compiler tests](../tests/test_compiler.py) compare both formats against the checked-in packet, exercise the CLI refusal path and simulate an approved release in memory. The simulation grants no real-world approvals. PostgreSQL, embeddings, hosted model adapters and answer verification remain future work.
+The [compiler tests](../tests/test_compiler.py) compare both formats against the checked-in packet, exercise the CLI refusal path and simulate an approved release in memory. The simulation grants no real-world approvals. The [reader runtime](runtime.md) supplies a DeepSeek adapter and answer checks. PostgreSQL and embedding retrieval remain future work.

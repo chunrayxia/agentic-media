@@ -2,6 +2,19 @@
 
 Agentic Media explores how readers can question a book, follow an argument back to its source, and examine competing interpretations. The first component is the **Agentic Media Ontology (AMO)**. Media agents for Dr. Chun Xia’s book on Techno-anthropology are planned.
 
+## From a question to a traceable answer
+
+[Reader runtime guide](docs/runtime.md) · [Example answer and citations](examples/answer-productivity.json) · [DeepSeek adapter](runtime/deepseek.py) · [Answer Verifier](runtime/verifier.py)
+
+Run the offline preview from the repository root in a Python 3.12 virtual environment.
+
+```sh
+python -m pip install -r requirements.txt
+python -m runtime --demo --audience engineer "Why am I still busy when I code faster?"
+```
+
+The preview uses the real compiler and scripted examples for engineers, parents, students and general readers. Its draft sources are unverified. The separate `--deepseek` mode requires a reviewed public graph, an approval manifest and an API key. It checks source IDs locally and asks DeepSeek to review the proposed answer against the packet before displaying it.
+
 ## Try the AMO Compiler
 
 [Quick start and approval rules](docs/compiler.md) · [Sample KnowledgePacket](examples/packet-productivity.json) · [Python source](scripts/compile_packet.py)
@@ -13,13 +26,13 @@ python -m pip install -r requirements.txt
 python -m scripts.compile_packet --demo --audience engineer "Why am I still busy when I code faster?"
 ```
 
-The offline prototype retrieves A027, follows the qualification from A028 and packages both claims with evidence and source locators. The example is a draft. Strict mode refuses it unless you explicitly switch to inspection with `--demo`. The compiler produces JSON for a future model adapter.
+The offline prototype retrieves A027, follows the qualification from A028 and packages both claims with evidence and source locators. The example is a draft. Strict mode refuses it unless you explicitly switch to inspection with `--demo`. The reader runtime consumes the compiler’s JSON packet.
 
 ## Proposed architecture · AMO v0.2
 
 [English architecture draft](docs/AMO_v0.2_Knowledge_Factory_and_Media_Runtime.en.md) · [Overview](docs/AMO_v0.2_overview.en.md) · [中文架构草案](docs/AMO_v0.2_Knowledge_Factory_and_Media_Runtime.md)
 
-The discussion draft describes how editors could review claims and how a reader application could use them in answers. It builds on the v0.1 specification and reference kit below. The prototype implements the first compiler workflow. The full media runtime remains a proposal.
+The discussion draft describes how editors could review claims and how a reader application could use them in answers. It builds on the v0.1 specification and reference kit below. The prototype implements a local compiler and a command-line reader runtime. The hosted services remain proposals.
 
 ## Agentic Media Ontology (AMO)
 

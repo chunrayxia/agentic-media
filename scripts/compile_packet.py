@@ -17,6 +17,7 @@ from scripts.check_graph import AMO, ROOT, check
 
 KIT = ROOT / "examples/atom-productivity.jsonld"
 AUDIENCES = {
+    "student": "Use a school example and explain unfamiliar terms simply.",
     "engineer": "Use a technical analogy and distinguish throughput from workload.",
     "parent": "Use a familiar learning example and explain technical terms.",
     "general": "Use plain language and a concrete example.",

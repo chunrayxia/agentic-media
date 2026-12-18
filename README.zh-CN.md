@@ -10,7 +10,20 @@
 
 [知识工厂与 Agentic Media 运行时](docs/AMO_v0.2_Knowledge_Factory_and_Media_Runtime.md) · [English translation](docs/AMO_v0.2_Knowledge_Factory_and_Media_Runtime.en.md)
 
-本稿说明如何把研究资料整理为可审核的思想原子，再为不同读者生成可追溯的回答。v0.1 仍是本体语义规范和可运行参考示例的版本。编译器已有本地原型，完整媒体运行时仍处于设计阶段。
+本稿说明如何把研究资料整理为可审核的思想原子，再为不同读者生成可追溯的回答。v0.1 仍是本体语义规范和可运行参考示例的版本。编译器与命令行阅读工具已有原型，托管服务仍处于设计阶段。
+
+## 从读者问题到可追溯回答
+
+[运行指南](docs/runtime.md) · [回答与引用示例](examples/answer-productivity.json) · [DeepSeek 适配器](runtime/deepseek.py) · [回答核验器](runtime/verifier.py)
+
+在项目根目录的 Python 3.12 虚拟环境中运行以下命令。
+
+```sh
+python -m pip install -r requirements.txt
+python -m runtime --demo --language zh-Hans --audience parent "生产率提高为什么不一定增加自由时间？"
+```
+
+离线模式调用编译器并展示预先编写的回答，示例来源尚未核实。使用 DeepSeek 时需另备已审核的公开图谱、授权清单和 API 密钥。程序先检查引用，再由同一模型复核语义。未通过检查的回答不会展示。
 
 ## 试用 AMO 编译器
 
