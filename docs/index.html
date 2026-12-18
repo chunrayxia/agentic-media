@@ -1,0 +1,1138 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#f9f7f0" />
+  <title>Techno-anthropology · Dr. Chun Xia | Agentic Book</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      --paper: #faf8f2;
+      --ink: #192e2d;
+      --teal: #126660;
+      --line: #d9dbd2;
+      --muted: #586763;
+      --serif: Georgia, "Times New Roman", "Songti SC", serif;
+    }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font:
+        15px Arial,
+        "PingFang SC",
+        sans-serif;
+    }
+    button,
+    input,
+    a {
+      font: inherit;
+      color: inherit;
+    }
+    button,
+    a {
+      cursor: pointer;
+      transition:
+        background 0.15s,
+        color 0.15s;
+    }
+    button {
+      border: 0;
+      background: none;
+      padding: 0;
+    }
+    button:hover,
+    a:hover {
+      color: var(--teal);
+    }
+    :focus-visible {
+      outline: 3px solid #d4743b;
+      outline-offset: 4px;
+    }
+    svg {
+      vertical-align: middle;
+    }
+    .icon {
+      width: 19px;
+      height: 19px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.65;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+    .wrap {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+    header {
+      border-bottom: 1px solid var(--line);
+    }
+    header .wrap,
+    .row,
+    .nav,
+    .tools,
+    footer,
+    .brand {
+      display: flex;
+      align-items: center;
+    }
+    header .wrap,
+    footer,
+    .row {
+      justify-content: space-between;
+    }
+    header .wrap {
+      height: 78px;
+    }
+    .brand {
+      font: bold 24px var(--serif);
+      letter-spacing: -1px;
+      gap: 11px;
+    }
+    .tools {
+      gap: 24px;
+      font-size: 14px;
+    }
+    .tools a,
+    .tools button,
+    .nav button,
+    .action {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+    .tools button {
+      padding-right: 23px;
+      border-right: 1px solid #c5c9c1;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 32% 1fr;
+      gap: 9%;
+      padding: clamp(42px, 5vw, 84px) 2% 64px;
+      align-items: start;
+    }
+    .cover {
+      position: relative;
+      background: #0a3434;
+      aspect-ratio: 0.734;
+      border-radius: 3px 7px 7px 3px;
+      isolation: isolate;
+      box-shadow:
+        0 20px 26px -14px #1027276b,
+        0 3px 5px #17282536;
+      container-type: inline-size;
+      color: #f7edce;
+    }
+    .cover:after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(
+        90deg,
+        #03191788,
+        transparent 2%,
+        #ffffff12 3%,
+        #00121266 4.7%,
+        transparent 6%,
+        transparent 98.7%,
+        #ffffff26
+      );
+    }
+    .cover svg {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+    }
+    .cover h2,
+    .cover small,
+    .cover strong {
+      position: absolute;
+      left: 10%;
+      font-weight: 400;
+      margin: 0;
+    }
+    .cover h2 {
+      top: 13%;
+      font: 13.1cqw/0.92 var(--serif);
+      letter-spacing: -0.69cqw;
+    }
+    .cover small {
+      top: 7%;
+      font: 3cqw Arial;
+      letter-spacing: 0.6cqw;
+    }
+    .cover strong {
+      bottom: 6%;
+      font: 5.9cqw var(--serif);
+      letter-spacing: 0.12cqw;
+    }
+    aside {
+      padding: 0 1%;
+    }
+    .links {
+      margin-top: 38px;
+    }
+    .links button {
+      width: 100%;
+      padding: 16px 3px;
+      border-bottom: 1px solid var(--line);
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .links span {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .links .icon {
+      color: var(--teal);
+    }
+    .eyebrow {
+      color: var(--teal);
+      font: 600 11px/1.6 Arial;
+      letter-spacing: 1.9px;
+      text-transform: uppercase;
+    }
+    .eyebrow i {
+      display: inline-block;
+      background: #cc693e;
+      height: 2px;
+      width: 32px;
+      vertical-align: middle;
+      margin-right: 12px;
+    }
+    h1 {
+      font: normal clamp(44px, 4.9vw, 70px)/1.04 var(--serif);
+      letter-spacing: -0.052em;
+      margin: 16px 0 25px;
+      text-wrap: balance;
+    }
+    .nav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 9px 0 24px;
+    }
+    .nav button {
+      padding: 10px 15px;
+      font-size: 14px;
+      border-radius: 25px;
+      border: 1px solid var(--line);
+    }
+    .nav button:hover,
+    .suggest button:hover {
+      background: #e5eee6;
+    }
+    .nav button[aria-pressed="true"],
+    .send {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: white;
+    }
+    .nav .icon {
+      width: 16px;
+      height: 16px;
+    }
+    .caption {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .reading {
+      font: clamp(19px, 1.6vw, 23px)/1.55 var(--serif);
+    }
+    .reading p {
+      margin: 0 0 16px;
+    }
+    .ref {
+      display: inline-block;
+      font: 600 12px/1.6 monospace;
+      color: #12615c;
+      background: #e2eee7;
+      border-radius: 5px;
+      padding: 1px 6px;
+      vertical-align: 2px;
+      white-space: nowrap;
+    }
+    .ref:hover,
+    .send:hover {
+      background: #0c4745;
+      color: white;
+    }
+    .ask {
+      border-top: 1px solid var(--line);
+      margin-top: 26px;
+      padding-top: 22px;
+    }
+    form {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      background: #fffefa;
+      border: 1px solid #c9d2c9;
+      border-radius: 12px;
+      padding: 8px 9px 8px 17px;
+      box-shadow: 0 3px 8px #21352b06;
+    }
+    form:focus-within {
+      border-color: var(--teal);
+    }
+    input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      background: none;
+      font-size: 16px;
+    }
+    input:focus-visible {
+      outline: none;
+    }
+    .send {
+      border-radius: 9px;
+      padding: 10px;
+    }
+    .suggest {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .suggest button {
+      font-size: 13px;
+      border: 1px solid var(--line);
+      padding: 7px 12px;
+      border-radius: 18px;
+    }
+    #reply:not(:empty) {
+      padding: 17px 19px;
+      background: #e9efe7;
+      margin: 12px 0;
+      border-radius: 8px;
+      font: 18px/1.5 var(--serif);
+    }
+    #reply p {
+      margin: 8px 0;
+    }
+    .note {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-top: 13px;
+    }
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 21px 0 30px;
+      font-size: 13px;
+      color: var(--muted);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    dialog {
+      color: inherit;
+      width: min(530px, 100%);
+      max-width: 100%;
+      max-height: 100dvh;
+      height: 100dvh;
+      margin: 0 0 0 auto;
+      border: none;
+      padding: 0;
+      background: var(--paper);
+    }
+    dialog::backdrop {
+      background: #1027276e;
+    }
+    dialog .top {
+      padding: 20px 7%;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      background: var(--paper);
+      z-index: 1;
+    }
+    .close {
+      border-radius: 50%;
+      padding: 8px;
+      background: #e4eae3;
+    }
+    #detail {
+      padding: 26px 7%;
+      overflow-wrap: anywhere;
+    }
+    #detail h2 {
+      font: 37px/1.1 var(--serif);
+      letter-spacing: -1px;
+      margin: 0 0 14px;
+    }
+    #detail h3 {
+      font: 25px var(--serif);
+      margin: 12px 0;
+    }
+    #detail p,
+    #detail summary {
+      line-height: 1.6;
+    }
+    #detail .quote {
+      font: 23px/1.4 var(--serif);
+    }
+    #detail section {
+      padding: 22px 0;
+      border-top: 1px solid var(--line);
+    }
+    #detail section:first-of-type {
+      margin-top: 22px;
+    }
+    #detail .action {
+      color: var(--teal);
+      font-weight: bold;
+      margin: 7px 0;
+    }
+    details {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 15px 0;
+    }
+    summary {
+      cursor: pointer;
+    }
+    .warn {
+      background: #f7e9d6;
+      padding: 12px 15px;
+      border-radius: 6px;
+      color: #804519;
+      font-size: 14px;
+    }
+    :lang(zh-Hans) h1 {
+      line-height: 1.19;
+      letter-spacing: -0.015em;
+      font-size: clamp(36px, 4vw, 55px);
+    }
+    @media (max-width: 990px) {
+      main {
+        gap: 6%;
+        padding-inline: 0;
+      }
+      .nav button {
+        padding: 9px 11px;
+      }
+    }
+    @media (max-width: 760px) {
+      .wrap {
+        width: min(90%, 590px);
+      }
+      header .wrap {
+        height: 62px;
+      }
+      .brand {
+        font-size: 21px;
+      }
+      .tools {
+        gap: 12px;
+      }
+      .tools button {
+        padding-right: 12px;
+      }
+      .tools a span {
+        display: none;
+      }
+      main {
+        display: block;
+        padding: 25px 0 36px;
+      }
+      aside {
+        display: flex;
+        align-items: center;
+        gap: 6%;
+        padding: 0;
+        margin-bottom: 28px;
+      }
+      .cover {
+        width: 28%;
+      }
+      .links {
+        flex: 1;
+        margin: 0;
+      }
+      .links button {
+        font-size: 14px;
+        padding: 14px 0;
+      }
+      .links span {
+        gap: 7px;
+      }
+      h1 {
+        font-size: 42px;
+        margin: 12px 0 20px;
+      }
+      .reading {
+        font-size: 19px;
+      }
+      .nav {
+        gap: 5px;
+        margin-bottom: 18px;
+      }
+      .nav button {
+        font-size: 13px;
+        padding: 9px 11px;
+      }
+      .nav .icon {
+        display: none;
+      }
+      .eyebrow {
+        font-size: 10px;
+        letter-spacing: 1.3px;
+      }
+      .eyebrow i {
+        width: 20px;
+      }
+      .note {
+        font-size: 12px;
+      }
+    }
+    @media (max-width: 400px) {
+      .nav button {
+        padding: 9px 7px;
+        font-size: 12px;
+      }
+      .brand {
+        font-size: 19px;
+      }
+      h1 {
+        font-size: 37px;
+      }
+      .links button {
+        font-size: 13px;
+      }
+    }
+    #reply {
+      overflow-wrap: anywhere;
+    }
+    .tools a:after,
+    #guide:after,
+    #detail a:after {
+      content: "";
+      display: inline-block;
+      width: 13px;
+      height: 13px;
+      margin-left: 3px;
+      background: center/contain no-repeat
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 13L13 3M4 3h9v9' fill='none' stroke='%23192e2d' stroke-width='1.5'/%3E%3C/svg%3E");
+    }
+    @media (max-width: 760px) {
+      .tools a:after {
+        display: none;
+      }
+    }
+    .cover strong {
+      text-shadow: 0 1px 5px #001e1e;
+    }
+  </style>
+  <header>
+    <div class="wrap">
+      <div class="brand">
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="#126660">
+          <path
+            d="M2 7Q10 6 17 12V31Q10 25 2 26ZM34 7Q26 6 19 12V31Q26 25 34 26Z"
+          />
+          <path
+            d="m18 0 1.6 4.4L24 6l-4.4 1.5L18 12l-1.6-4.5L12 6l4.4-1.6Z"
+            fill="#cd673b"
+          /></svg
+        >Agentic Book
+      </div>
+      <div class="tools">
+        <button id="language"></button
+        ><a
+          href="https://github.com/chunrayxia/agentic-media"
+          aria-label="GitHub"
+          target="_blank"
+          rel="noopener"
+          ><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 .5A11.7 11.7 0 0 0 8.3 23.3c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.9 2.8 1.4 3.4 1.1.1-.8.4-1.4.8-1.7-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.3-3.2-.1-.3-.6-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.2 2.9.1 3.2.8.9 1.3 1.9 1.3 3.2 0 4.5-2.7 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .5"
+            /></svg
+          ><span>GitHub</span></a
+        >
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <aside>
+      <div
+        class="cover"
+        role="img"
+        aria-label="Techno-anthropology — Dr. Chun Xia"
+      >
+        <svg
+          viewBox="0 0 360 490"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="sky" x2="0" y2="1">
+              <stop stop-color="#082f31" />
+              <stop offset=".62" stop-color="#22615b" />
+              <stop offset="1" stop-color="#0a272b" />
+            </linearGradient>
+            <linearGradient id="sun" x2="0" y2="1">
+              <stop stop-color="#ffc369" />
+              <stop offset="1" stop-color="#f27445" />
+            </linearGradient>
+            <filter id="grain">
+              <feTurbulence
+                type="fractalNoise"
+                baseFrequency=".72"
+                numOctaves="3"
+                stitchTiles="stitch"
+              />
+            </filter>
+          </defs>
+          <rect width="360" height="490" fill="url(#sky)" />
+          <g id="stars" fill="#f8e2ae"></g>
+          <circle cx="222" cy="270" r="73" fill="url(#sun)" />
+          <g stroke="#f9c17b" fill="none" opacity=".7">
+            <circle cx="222" cy="270" r="84" stroke-dasharray="1 3" />
+            <ellipse
+              cx="222"
+              cy="270"
+              rx="125"
+              ry="99"
+              transform="rotate(-31 222 270)"
+              stroke-width=".5"
+            />
+            <circle cx="326" cy="206" r="3" fill="#f9c17b" />
+          </g>
+          <g id="terrain"></g>
+          <path
+            fill="#081e22"
+            d="M215 323l2-20-2-15-1 14-2 1-1-6 1-15q0-5 7-6l-1-4q-3-9 4-9t3 13q7 1 7 7l1 18-3 1-2-15-1 16 2 20-5 1-2-21-3 21z"
+          />
+          <rect
+            width="360"
+            height="490"
+            filter="url(#grain)"
+            opacity=".17"
+            style="mix-blend-mode: soft-light"
+          />
+        </svg>
+        <small>AN AGENTIC BOOK</small>
+        <h2>Techno-<br />anthropology</h2>
+        <strong>Dr. Chun Xia</strong>
+      </div>
+      <div class="links">
+        <button class="row" id="atoms"></button
+        ><button class="row" id="evidence"></button>
+      </div>
+    </aside>
+    <article>
+      <div class="eyebrow" id="chapter"></div>
+      <h1 id="title"></h1>
+      <div class="caption" id="label"></div>
+      <div class="nav" role="group" aria-labelledby="label" id="audience"></div>
+      <div class="reading" aria-live="polite" id="reading"></div>
+      <div class="ask">
+        <form>
+          <input
+            id="question"
+            maxlength="300"
+            required
+            autocomplete="off"
+          /><button class="send"></button>
+        </form>
+        <div class="suggest"></div>
+        <div id="reply" aria-live="polite"></div>
+        <div class="note" id="disclaimer"></div>
+      </div>
+    </article>
+  </main>
+  <footer class="wrap">
+    <span>Techno-anthropology &nbsp; / &nbsp; Dr. Chun Xia</span
+    ><a
+      href="https://github.com/chunrayxia/agentic-media/blob/main/docs/runtime.md"
+      target="_blank"
+      rel="noopener"
+      id="guide"
+    ></a>
+  </footer>
+  <dialog aria-labelledby="panelTitle">
+    <div class="top row">
+      <button id="back" class="action"></button
+      ><button class="close" autofocus></button>
+    </div>
+    <div id="detail"></div>
+  </dialog>
+  <script>
+    const data = {"citation_manifest": {"https://example.org/amo/id/source/author-note-001": {"license": "CC-BY-4.0 (demo metadata only)", "locator": "DEMO: replace with verified source URI and section anchor before publication", "public": true, "title": "作者关于生产力与时间主权的论述（演示用占位来源）", "verified": false}}, "corpus_release": "amo-graph-d1158d79f8206e3e76d2d56003b2e7aa8f9dbdbaa26745a4fb457d37f71226b7", "knowledge": [{"atom_id": "A027", "attributed_to": ["https://example.org/amo/id/agent/author"], "claim": "劳动生产率提高，并不必然增加个人可自主支配的时间。", "claim_id": "https://example.org/amo/id/claim/C027", "claim_kind": "Interpretive", "claim_language": "zh-Hans", "evidence": [{"id": "https://example.org/amo/id/evidence/argument-001", "role": "support", "source_refs": ["https://example.org/amo/id/source/author-note-001"], "text": ["如果组织将效率提升转化为更多任务或更高考核指标，个体的可支配时间未必增加。这是一项机制论证，不是实测统计数据。"]}, {"id": "https://example.org/amo/id/evidence/qualification-001", "role": "challenge", "source_refs": ["https://example.org/amo/id/source/author-note-001"], "text": ["如果工时受到制度约束，并且效率收益主要转化为缩短工时，个人自主时间就可能增加。这是适用边界，不是对核心命题的逻辑否定。"]}], "evidence_refs": ["https://example.org/amo/id/source/author-note-001"], "iri": "https://example.org/amo/id/atom/A027", "qualifiers": ["A028"], "revision": "0.1.0", "scope": ["这是对技术、组织与分配关系的非必然性判断，不是声称所有组织中的闲暇时间都会减少。"], "source_refs": ["https://example.org/amo/id/source/author-note-001"], "status": "Draft"}, {"atom_id": "A028", "attributed_to": ["https://example.org/amo/id/agent/author"], "claim": "生产效率收益能否转化为劳动者的自主时间，取决于具体的制度和组织安排。", "claim_id": "https://example.org/amo/id/claim/C028", "claim_kind": "Interpretive", "claim_language": "zh-Hans", "evidence": [], "evidence_refs": [], "iri": "https://example.org/amo/id/atom/A028", "qualifiers": [], "revision": "0.1.0", "scope": ["这一命题描述潜在的分配机制，不对某一国家、行业或企业的结果作普遍断言。"], "source_refs": ["https://example.org/amo/id/source/author-note-001"], "status": "Draft"}], "readings": {"en": {"engineer": {"A027": "The draft argues that working faster does not guarantee more free time. Imagine a faster build pipeline. Your team might use the saved time to ship more features. Higher throughput alone tells you little about when you can log off.", "A028": "In the author’s interpretation, who gets the time savings depends on how work is organized. If the gains shorten working hours instead, people may gain time of their own."}, "general": {"A027": "The draft argues that working faster does not guarantee more free time. Imagine finishing a task an hour early. Someone could fill that hour with another assignment.", "A028": "In the author’s interpretation, who gets the time savings depends on how work is organized. If the gains shorten working hours instead, people may gain time of their own."}, "parent": {"A027": "The draft argues that working faster does not guarantee more free time. Imagine your child finishes homework early. If the teacher assigns another worksheet, the faster finish may leave no extra time to play.", "A028": "In the author’s interpretation, who gets the time savings depends on how work is organized. If the gains shorten working hours instead, people may gain time of their own."}, "student": {"A027": "The draft argues that working faster does not guarantee more free time. Suppose you finish a school project in half the time. If your group adds another task, you might still leave school at the same time.", "A028": "In the author’s interpretation, who gets the time savings depends on how work is organized. If the gains shorten working hours instead, people may gain time of their own."}}, "zh-Hans": {"engineer": {"A027": "草案认为，效率提高并不必然增加个人可支配的时间。假设构建流水线提速，团队可能用省下来的时间交付更多功能。吞吐量提高了，你却未必能提前下班。", "A028": "按作者的解释，省下的时间归谁，取决于制度与工作安排。如果效率收益用于缩短工时，个人就可能获得更多自主时间。"}, "general": {"A027": "草案认为，效率提高并不必然增加个人可支配的时间。假设你提前一小时完成了任务，新的任务可能又把这一小时填满。", "A028": "按作者的解释，省下的时间归谁，取决于制度与工作安排。如果效率收益用于缩短工时，个人就可能获得更多自主时间。"}, "parent": {"A027": "草案认为，效率提高并不必然增加个人可支配的时间。假设孩子提前写完作业，老师又多发了一张练习卷。做题快了，孩子却未必有更多时间玩耍。", "A028": "按作者的解释，省下的时间归谁，取决于制度与工作安排。如果效率收益用于缩短工时，个人就可能获得更多自主时间。"}, "student": {"A027": "草案认为，效率提高并不必然增加个人可支配的时间。假设你只花了一半时间就做完小组作业，组员又加了一项任务，你可能还是要到原来的时间才能离开学校。", "A028": "按作者的解释，省下的时间归谁，取决于制度与工作安排。如果效率收益用于缩短工时，个人就可能获得更多自主时间。"}}}, "relations": [{"id": "https://example.org/amo/id/relation/R001", "justification": ["A028解释A027的制度性限定条件，不能据此推出生产率增长一定降低闲暇。"], "object": "A027", "predicate": "Qualifies", "source_refs": ["https://example.org/amo/id/source/author-note-001"], "status": "Draft", "subject": "A028"}]};
+    const $ = (s) => document.querySelector(s);
+    let zh = false,
+      audience = "general",
+      current = "",
+      historyStack = [],
+      asked = "";
+    const t = (a, b) => (zh ? b : a);
+    const paths = {
+      globe:
+        "M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20M2 12h20M12 2Q4 12 12 22Q20 12 12 2",
+      arrow: "M5 12h14m-6-6 6 6-6 6",
+      close: "M5 5l14 14M5 19 19 5",
+      send: "M12 20V4m-7 7 7-7 7 7",
+      atoms:
+        "M12 7a3 3 0 1 0 0-6 3 3 0 1 0 0 6M5 22a3 3 0 1 0 0-6 3 3 0 1 0 0 6M19 22a3 3 0 1 0 0-6 3 3 0 1 0 0 6M10 7 6 16m8-9 4 9M8 19h8",
+      evidence: "M10 3a7 7 0 1 0 .01 14A7 7 0 0 0 10 3m5 12 6 6M7 9h6m-6 3h4",
+      engineer: "M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16",
+      parent: "M12 21S2 14 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 6-10 13-10 13Z",
+      student: "M1 9l11-5 11 5-11 5ZM5 11v6q7 5 14 0v-6M22 10v7",
+      general: "M2 4q6-1 10 2 4-3 10-2v15q-6-1-10 2-4-3-10-2ZM12 6v15",
+    };
+    const icon = (k) =>
+      '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="' +
+      paths[k] +
+      '"/></svg>';
+    const esc = (s) =>
+      String(s)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    const names = {
+      general: ["General", "通用"],
+      engineer: ["Engineer", "工程师"],
+      parent: ["Parent", "家长"],
+      student: ["Student", "学生"],
+    };
+    const ids = data.knowledge.map((a) => a.atom_id);
+    const [main, limit] = data.knowledge;
+    const relation = data.relations[0];
+    const evidence = main.evidence;
+    const sourceId = main.source_refs[0],
+      source = data.citation_manifest[sourceId];
+    const repo = "https://github.com/chunrayxia/agentic-media/blob/main/";
+    const lang = () => t("en", "zh-Hans");
+    const ref = (id) =>
+      ' <button class="ref" data-open="' + id + '">' + id + "</button>";
+    const action = (key, text) =>
+      '<button class="action" data-open="' +
+      key +
+      '">' +
+      text +
+      " " +
+      icon("arrow") +
+      "</button>";
+    const note = () =>
+      t("Draft · Simulated source, unverified", "草稿 · 模拟来源，未经核实");
+    const title = (id) =>
+      id === "A027"
+        ? t("The productivity ratchet", "生产力棘轮")
+        : t("Who gets the time?", "省下的时间归谁？");
+    const claim = (a) =>
+      zh
+        ? a.claim
+        : a === main
+          ? "Higher labor productivity does not necessarily give people more time to use as they choose."
+          : "Whether workers gain control of the time saved depends on institutional and organizational arrangements.";
+    const scope = (a) =>
+      zh
+        ? a.scope[0]
+        : a === main
+          ? "This interpretation does not imply that people lose leisure time in every organization."
+          : "This describes a possible distribution mechanism. Outcomes can differ across countries, industries and firms.";
+    const edge = () =>
+      t(
+        "A028 explains the conditions that limit A027. Higher productivity need not reduce leisure time either.",
+        relation.justification[0],
+      );
+    const evText = (e) =>
+      zh
+        ? e.text[0]
+        : e.role === "support"
+          ? "An organization may turn efficiency gains into more tasks or higher targets. This is a proposed mechanism, not a measured result."
+          : "If working hours are protected and efficiency gains lead to shorter shifts, people may gain free time. This limits the claim without contradicting it.";
+    const evName = (e) =>
+      e.role === "support"
+        ? t("Supporting argument", "支持性论据")
+        : t("Counterexample", "反例");
+    const original = (text) =>
+      zh
+        ? ""
+        : '<details><summary>Original Chinese</summary><p lang="zh-Hans">' +
+          esc(text) +
+          "</p></details>";
+    function render() {
+      document.documentElement.lang = lang();
+      $("#language").innerHTML = icon("globe") + t("中文", "English");
+      $("#atoms").innerHTML =
+        "<span>" +
+        icon("atoms") +
+        t("Thought atoms", "思想原子") +
+        "</span>" +
+        icon("arrow");
+      $("#evidence").innerHTML =
+        "<span>" +
+        icon("evidence") +
+        t("Evidence trail", "证据溯源") +
+        "</span>" +
+        icon("arrow");
+      $("#chapter").innerHTML =
+        "<i></i>" +
+        t(
+          "Chapter 01 &nbsp; / &nbsp; The productivity ratchet",
+          "第一章 &nbsp; / &nbsp; 生产力棘轮",
+        );
+      $("#title").textContent = t(
+        "Where does the time go?",
+        "省下的时间去哪儿了？",
+      );
+      $("#label").textContent = t("Read as", "选择阅读视角");
+      $("#audience").innerHTML = Object.keys(names)
+        .map(
+          (k) =>
+            '<button data-reader="' +
+            k +
+            '" aria-pressed="' +
+            (audience === k) +
+            '">' +
+            icon(k) +
+            t(...names[k]) +
+            "</button>",
+        )
+        .join("");
+      read();
+      $("#question").placeholder = t("Ask about this chapter…", "向本章提问…");
+      $("#question").setAttribute("aria-label", $("#question").placeholder);
+      $(".send").innerHTML = icon("send");
+      $(".send").setAttribute("aria-label", t("Ask", "提问"));
+      $(".suggest").innerHTML = [
+        t("Who benefits?", "谁会受益？"),
+        t("Any counterexamples?", "有什么反例？"),
+        t("What’s the source?", "来源是什么？"),
+      ]
+        .map((q) => "<button>" + q + "</button>")
+        .join("");
+      $("#disclaimer").textContent = t(
+        "Demo · Prepared answers from two draft atoms. Sources are simulated.",
+        "演示 · 回答来自两个草稿原子及预设文本，来源为模拟资料。",
+      );
+      $("#guide").textContent = t("How the demo works", "运行原理");
+      $(".close").innerHTML = icon("close");
+      $(".close").setAttribute("aria-label", t("Close", "关闭"));
+    }
+    function read() {
+      const lines = data.readings[lang()][audience];
+      $("#reading").innerHTML = ids
+        .map((id) => "<p>" + esc(lines[id]) + ref(id) + "</p>")
+        .join("");
+      if (asked) ask(asked);
+    }
+    function ask(q) {
+      asked = q.trim();
+      if (!asked) return;
+      const low = asked.toLowerCase();
+      let answer;
+      if (/source|evidence|citation|verified|来源|证据|引用|核实/.test(low))
+        answer =
+          t(
+            "The kit uses a simulated author note. There is no verified study here.",
+            "本章引用的是模拟作者笔记，没有已核实的外部研究。",
+          ) +
+          "<br>" +
+          action("source", t("Inspect source", "查看来源"));
+      else if (/counter|exception|challenge|shorter|反例|挑战|缩短/.test(low))
+        answer =
+          esc(evText(evidence.find((e) => e.role === "challenge"))) +
+          ref("A027") +
+          "<br>" +
+          action("evidence", t("Compare arguments", "对比论据"));
+      else if (/benefit|a028|who gets|qualif|受益|归谁|限定/.test(low))
+        answer = esc(data.readings[lang()][audience].A028) + ref("A028");
+      else if (
+        /productiv|a027|efficien|workload|busy|faster|free time|leisure|more work|生产|忙|效率|自由时间|自主时间|省下的时间|更快|工作量/.test(
+          low,
+        )
+      )
+        answer =
+          esc(data.readings[lang()][audience].A027) +
+          ref("A027") +
+          " " +
+          esc(claim(limit)) +
+          ref("A028");
+      else
+        answer = t(
+          "This chapter only covers productivity and free time. Try a suggested question.",
+          "本章只讨论生产率与自由时间。请尝试上方的示例问题。",
+        );
+      $("#reply").innerHTML =
+        '<div class="row"><small>' +
+        esc(asked) +
+        '</small><button id="clear" aria-label="' +
+        t("Clear answer", "清除回答") +
+        '">' +
+        icon("close") +
+        "</button></div><p>" +
+        answer +
+        "</p>";
+      $("#clear").onclick = () => {
+        asked = "";
+        $("#reply").replaceChildren();
+        $("#question").focus();
+      };
+    }
+    const modal = $("dialog");
+    function show(id, push = true) {
+      if (push && current) historyStack.push(current);
+      current = id;
+      let html = "",
+        heading = "";
+      const warning = '<p class="warn">' + note() + "</p>";
+      const relationRow =
+        "<p>" +
+        ref(relation.subject) +
+        " " +
+        t("qualifies", "限定") +
+        ref(relation.object) +
+        "</p><p>" +
+        esc(edge()) +
+        "</p>";
+      if (id === "atoms") {
+        heading = t("Thought atoms", "思想原子");
+        html =
+          relationRow +
+          data.knowledge
+            .map(
+              (a) =>
+                '<section><span class="eyebrow">' +
+                a.atom_id +
+                "</span><h3>" +
+                title(a.atom_id) +
+                "</h3><p>" +
+                esc(claim(a)) +
+                "</p>" +
+                action(a.atom_id, t("Explore atom", "查看原子")) +
+                "</section>",
+            )
+            .join("");
+      } else if (ids.includes(id)) {
+        const a = data.knowledge.find((row) => row.atom_id === id);
+        heading = title(id);
+        html =
+          '<span class="eyebrow">' +
+          id +
+          " · " +
+          t(a.claim_kind, "解释性命题") +
+          " · v" +
+          a.revision +
+          '</span><p class="quote">' +
+          esc(claim(a)) +
+          "</p>" +
+          original(a.claim) +
+          warning +
+          '<section><div class="eyebrow">' +
+          t("Scope", "适用范围") +
+          "</div><p>" +
+          esc(scope(a)) +
+          "</p>" +
+          original(a.scope[0]) +
+          relationRow +
+          "</section>";
+        if (a === limit)
+          html +=
+            "<p>" +
+            t(
+              "A028 has no separate evidence records. The argument and counterexample belong to A027.",
+              "A028 没有独立的论据记录。支持和挑战材料均属于 A027。",
+            ) +
+            "</p>";
+        html +=
+          action("evidence", t("Trace A027 evidence", "追溯 A027 证据")) +
+          "<br>" +
+          action("source", t("View source record", "查看来源记录"));
+      } else if (id === "evidence") {
+        heading = t("Evidence trail", "证据溯源");
+        html =
+          warning +
+          "<p>" +
+          ref("A027") +
+          " " +
+          esc(claim(main)) +
+          "</p>" +
+          evidence
+            .map(
+              (e) =>
+                '<section><div class="eyebrow">' +
+                esc(e.id.split("/").pop()) +
+                "</div><h3>" +
+                evName(e) +
+                "</h3><p>" +
+                esc(evText(e)) +
+                "</p>" +
+                original(e.text[0]) +
+                action("source", t("Trace to source", "追溯来源")) +
+                "</section>",
+            )
+            .join("") +
+          relationRow;
+      } else {
+        heading = t("Source record", "来源记录");
+        html =
+          warning +
+          "<h3>" +
+          t(
+            "Author note on productivity and time sovereignty",
+            esc(source.title),
+          ) +
+          "</h3>" +
+          original(source.title) +
+          "<p>" +
+          t(
+            "Both atoms, their relationship and the two evidence records point to this single placeholder. It illustrates provenance and provides no independent confirmation.",
+            "两个原子、它们之间的关系及两条证据记录都指向同一个占位来源。此记录仅用于演示溯源，无法独立验证命题。",
+          ) +
+          '</p><section><div class="eyebrow">' +
+          t("Source ID", "来源标识") +
+          "</div><p>" +
+          esc(sourceId) +
+          '</p><div class="eyebrow">' +
+          t("Locator", "定位") +
+          "</div><p>" +
+          esc(source.locator) +
+          "</p><p>" +
+          ref("A027") +
+          " " +
+          ref("A028") +
+          "</p><details><summary>" +
+          t("Corpus fingerprint", "知识库指纹") +
+          "</summary><p>" +
+          esc(data.corpus_release) +
+          '</p></details><a target="_blank" rel="noopener" href="' +
+          repo +
+          'examples/atom-productivity.jsonld">' +
+          t("Inspect JSON-LD on GitHub", "在 GitHub 查看 JSON-LD") +
+          "</a></section>";
+      }
+      $("#detail").innerHTML =
+        '<h2 id="panelTitle" tabindex="-1">' + heading + "</h2>" + html;
+      $("#back").textContent = historyStack.length
+        ? t("Back", "返回")
+        : t("Back to reading", "回到正文");
+      if (!modal.open) modal.showModal();
+      modal.scrollTop = 0;
+      $("#panelTitle").focus({ preventScroll: true });
+    }
+    modal.onclose = () => {
+      current = "";
+      historyStack = [];
+    };
+    modal.onclick = (e) => {
+      if (e.target === modal && e.clientX < modal.getBoundingClientRect().left)
+        modal.close();
+    };
+    $(".close").onclick = () => modal.close();
+    $("#back").onclick = () =>
+      historyStack.length ? show(historyStack.pop(), false) : modal.close();
+    $("#atoms").onclick = () => show("atoms");
+    $("#evidence").onclick = () => show("evidence");
+    document.addEventListener("click", (e) => {
+      const button = e.target.closest("button");
+      if (!button) return;
+      if (button.dataset.open) show(button.dataset.open);
+      if (button.dataset.reader) {
+        audience = button.dataset.reader;
+        document
+          .querySelectorAll("[data-reader]")
+          .forEach((el) => el.setAttribute("aria-pressed", el === button));
+        read();
+      }
+    });
+    $("#language").onclick = () => {
+      zh = !zh;
+      render();
+    };
+    function submit(q) {
+      ask(q);
+      $("#question").value = "";
+      $("#reply").scrollIntoView({ block: "nearest" });
+    }
+    $("form").onsubmit = (e) => {
+      e.preventDefault();
+      submit($("#question").value);
+    };
+    $(".suggest").onclick = (e) => {
+      if (e.target.tagName === "BUTTON") submit(e.target.textContent);
+    };
+    function illustrate() {
+      let seed = 121;
+      const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      for (let i = 0; i < 95; i++)
+        $("#stars").insertAdjacentHTML(
+          "beforeend",
+          '<circle cx="' +
+            rand() * 360 +
+            '" cy="' +
+            (159 + rand() * 140) +
+            '" r="' +
+            (0.2 + rand() * 0.9) +
+            '"/>',
+        );
+      const layers = [
+        [
+          "#39776a",
+          "#c0d39b",
+          (x) => 285 + 24 * Math.sin(x / 51 - 1.3) + 7 * Math.sin(x / 18),
+        ],
+        [
+          "#225954",
+          "#95c39d",
+          (x) => 314 + 36 * Math.cos(x / 80 - 1) + 7 * Math.sin(x / 29),
+        ],
+        [
+          "#103f41",
+          "#60ad97",
+          (x) => 331 + 28 * Math.sin(x / 67 - 2) - 0.00065 * (x - 120) ** 2,
+        ],
+        [
+          "#072b30",
+          "#478881",
+          (x) =>
+            322 + 34 * Math.sin((x - 222) / 64) ** 2 + 0.00075 * (x - 222) ** 2,
+        ],
+        [
+          "#062326",
+          "#307169",
+          (x) => 425 + 31 * Math.cos(x / 96) - 0.0008 * (x - 160) ** 2,
+        ],
+      ];
+      for (const [fill, stroke, fn] of layers) {
+        let paths = "";
+        for (let j = 0; j < 33; j++) {
+          let d = "M";
+          for (let x = 0; x <= 360; x += 3)
+            d +=
+              x +
+              "," +
+              (fn(x) + j * 4 + j * 0.6 * Math.sin(x / 43 + j * 0.04)).toFixed(
+                1,
+              ) +
+              " ";
+          paths +=
+            '<path d="' +
+            d +
+            (j ? "" : "L360 490H0Z") +
+            '" fill="' +
+            (j ? "none" : fill) +
+            '" stroke="' +
+            stroke +
+            '" stroke-width=".8"/>';
+        }
+        $("#terrain").insertAdjacentHTML("beforeend", "<g>" + paths + "</g>");
+      }
+    }
+    illustrate();
+    render();
+  </script>
+</html>
